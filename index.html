@@ -61,7 +61,7 @@ dialog{border:0;border-radius:10px;padding:20px;max-width:440px;width:calc(100% 
 <header><div class="w top"><h1>Sorteo Higiene de Manos</h1><div id="serv"></div></div><nav class="w" id="nav" aria-label="Secciones"></nav></header>
 <main class="w" id="app"></main>
 <dialog id="dlg"></dialog><div id="toast" role="status"></div><div id="acta"></div>
-<input type="file" id="file" accept=".json,application/json" hidden>
+<input type="file" id="file" accept=".json,application/json" hidden><input type="file" id="xl" accept=".xlsx,.csv" hidden>
 <script>
 'use strict';
 /* Los datos quedan solo en este navegador. Este archivo NO contiene nombres ni fechas de evaluación. */
@@ -89,6 +89,8 @@ const vacio=()=>({servicios:[],registros:[],estamentos:['Médico/a','Enfermera/o
 let S=vacio(),errG='',tab='sorteo',per={a:2027,m:0},dia=null;
 try{const x=localStorage.getItem(KEY);if(x)S={...vacio(),...JSON.parse(x)}}catch(e){errG='No se pudieron leer los datos guardados en este navegador.'}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));errG='';return true}catch(e){errG='ATENCIÓN: este navegador no permite guardar. Descarga un respaldo antes de cerrar.';return false}}
+const huella=()=>{const t=JSON.stringify([S.servicios,S.registros]);let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h};
+const sinResp=()=>(S.registros.length||S.servicios.some(x=>x.turnos.length))&&S.huella!==huella();
 const sv=()=>S.servicios.find(s=>s.id==S.actual)||S.servicios[0];
 const toca=()=>{const s=sv();if(s)s.mod=Date.now()};
 function nuevoDia(f){dia={fecha:f||hoy(),tipo:null,turnos:[],fuera:[],extra:[]};const t=sv()?.turnos;if(t?.length==1)dia.turnos=[t[0].id]}
@@ -107,7 +109,7 @@ function render(){
  $('#nav').innerHTML=s?[['sorteo','Sorteo del día'],['planilla','Planilla de turnos'],['registro','Registro'],['ajustes','Ajustes y respaldo']].map(([k,t])=>`<button data-act="tab" data-v="${k}" ${tab==k?'aria-current="page"':''}>${t}</button>`).join(''):'';
  const act=s&&activo(s,dia.fecha);
  document.body.className=tab=='sorteo'?(act?act.tipo:(s&&tipoAp(s))||''):'';
- $('#app').innerHTML=(errG?`<div class="av er" role="alert">${errG}</div>`:'')+({inicio,sorteo,planilla,registro,ajustes}[tab])(s);
+ $('#app').innerHTML=(errG?`<div class="av er" role="alert">${errG}</div>`:'')+(s&&tab!='ajustes'&&sinResp()?`<div class="av" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:0;margin-bottom:16px"><span>Tienes cambios sin respaldar.</span><button class="sm" data-act="exp">Descargar respaldo</button></div>`:'')+({inicio,sorteo,planilla,registro,ajustes}[tab])(s);
 }
 const formServ=s=>`<form data-form="serv"><div class="row"><label class="f g">Servicio<input name="nombre" required value="${esc(s?.nombre)}" placeholder="Ej.: UPC"></label><label class="f g">Jefatura responsable<input name="jefatura" required value="${esc(s?.jefatura)}"></label></div>
 <div class="row mt"><label class="f g">Personas en evaluación simple<input name="nS" type="number" min="1" max="9" required value="${s?.nS??2}"></label><label class="f g">Personas en evaluación doble<input name="nD" type="number" min="1" max="9" required value="${s?.nD??3}"></label></div>
@@ -135,7 +137,8 @@ const estados=['Pendiente','Aplicada','No aplicada'];
 const resultado=r=>`<section class="res" aria-live="polite"><div class="chips" style="justify-content:space-between"><h2>Personas sorteadas</h2><span class="tag ${r.tipo}">Evaluación ${TIPO[r.tipo].toLowerCase()}</span></div><ol>${r.sel.map((p,i)=>`<li><span class="n">${esc(p.nombre)}<small style="display:block">${esc(p.estamento)}</small></span><label class="f">Pauta<select data-ch="est" data-v="${r.id}" data-i="${i}">${estados.map(e=>`<option ${e==p.estado?'selected':''}>${e}</option>`)}</select></label></li>`).join('')}</ol>
 <p class="mu">Guardado el ${hora(r.ts)}. Universo del día: ${r.universo.length} funcionarios.</p>${r.nota?`<div class="av">${esc(r.nota)}</div>`:''}<div class="chips"><button data-act="acta" data-v="${r.id}">Imprimir acta</button><button data-act="anular" data-v="${r.id}">Anular y repetir</button></div></section>`;
 
-const planilla=s=>`<section><h2>Turnos de ${esc(s.nombre)}</h2><p class="mu">Nombra cada turno como lo usan en tu servicio: letra, color u otro nombre.</p><form data-form="turno" class="row"><label class="f g">Nombre del turno<input name="nombre" required placeholder="Ej.: A, Rojo, Turno 1"></label><label class="f">Color<input type="color" name="color" value="#2e8b57"></label><button class="pri">Agregar turno</button></form></section>`+s.turnos.map(t=>`<section><div class="row"><label class="f g">Turno<input data-ch="tnom" data-v="${t.id}" value="${esc(t.nombre)}"></label><label class="f">Color<input type="color" data-ch="tcol" data-v="${t.id}" value="${esc(t.color)}"></label><button data-act="deltur" data-v="${t.id}">Eliminar turno</button></div>
+const planilla=s=>`<section><h2>Turnos de ${esc(s.nombre)}</h2><p class="mu">Nombra cada turno como lo usan en tu servicio: letra, color u otro nombre.</p><form data-form="turno" class="row"><label class="f g">Nombre del turno<input name="nombre" required placeholder="Ej.: A, Rojo, Turno 1"></label><label class="f">Color<input type="color" name="color" value="#2e8b57"></label><button class="pri">Agregar turno</button></form>
+<h3 class="mt">Excel de turnos</h3><p class="mu">Descárgalo para tener una copia o para llenarlo, y cárgalo si la planilla se borra o cambia. Columnas: Turno, Nombre y Estamento. El archivo se lee en este equipo, no se sube a internet.</p><div class="chips"><button data-act="xlexp">Descargar Excel de turnos</button><button data-act="xlimp">Cargar Excel de turnos</button></div></section>`+s.turnos.map(t=>`<section><div class="row"><label class="f g">Turno<input data-ch="tnom" data-v="${t.id}" value="${esc(t.nombre)}"></label><label class="f">Color<input type="color" data-ch="tcol" data-v="${t.id}" value="${esc(t.color)}"></label><button data-act="deltur" data-v="${t.id}">Eliminar turno</button></div>
 <p class="mu mt">${t.personas.length} ${t.personas.length==1?'funcionario':'funcionarios'}</p><ul class="l">${t.personas.map(p=>`<li><span class="n">${esc(p.nombre)}</span><select style="width:auto;max-width:45%" data-ch="pest" data-t="${t.id}" data-v="${p.id}" aria-label="Estamento de ${esc(p.nombre)}">${optE(p.estamento)}</select><button class="sm" data-act="delper" data-t="${t.id}" data-v="${p.id}" aria-label="Quitar a ${esc(p.nombre)}">Quitar</button></li>`).join('')}</ul>
 <form data-form="persona" data-t="${t.id}" class="row mt"><label class="f g">Nombre<input name="nombre" required></label><label class="f g">Estamento<select name="estamento">${optE()}</select></label><button>Agregar</button></form>
 <details class="mt"><summary>Pegar lista desde Excel</summary><form data-form="pegar" data-t="${t.id}"><p class="mu mt">Una persona por línea: nombre y estamento, copiados como dos columnas o separados por punto y coma.</p><textarea name="txt" rows="5" required aria-label="Lista de funcionarios"></textarea><button class="mt">Agregar lista</button></form></details></section>`).join('');
@@ -183,12 +186,14 @@ const A={
  acta(v){imprimir([S.registros.find(r=>r.id==v)])},actas(){imprimir(enPer(sv()).reverse())},csv(){csv(sv())},
  deltur(v){const s=sv(),t=s.turnos.find(t=>t.id==v);pregunta('Eliminar turno '+t.nombre,'Se quitará con sus '+t.personas.length+' funcionarios. Los sorteos guardados no cambian.','Eliminar',()=>{s.turnos=s.turnos.filter(x=>x!=t);dia.turnos=dia.turnos.filter(x=>x!=v);toca();guardar();render()})},
  delper(v,d){const t=sv().turnos.find(t=>t.id==d.t);t.personas=t.personas.filter(p=>p.id!=v);toca()},
- exp(){S.respaldo=Date.now();baja(`respaldo-higiene-manos-${slug(sv().nombre)}-${hoy()}.json`,JSON.stringify({app:KEY,...S}),'application/json')},
- imp(){$('#file').click()},
+ exp(){S.respaldo=Date.now();S.huella=huella();baja(`respaldo-higiene-manos-${slug(sv().nombre)}-${hoy()}.json`,JSON.stringify({app:KEY,...S}),'application/json')},
+ imp(){$('#file').click()},xlimp(){$('#xl').click()},
+ xlexp(){const s=sv(),F=[['Turno','Nombre','Estamento','Color']];for(const t of s.turnos)for(const p of t.personas)F.push([t.nombre,p.nombre,p.estamento,t.color]);
+  baja(`turnos-higiene-manos-${slug(s.nombre)}-${hoy()}.xlsx`,hacerXlsx(F),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')},
  otroserv(){pregunta('Agregar servicio','Podrás cambiar de servicio desde la parte superior.','Agregar',n=>{const b=sv(),x={id:uid(),nombre:n,jefatura:b.jefatura,nS:b.nS,nD:b.nD,soloSimples:false,turnos:[],mod:Date.now()};S.servicios.push(x);S.actual=x.id;nuevoDia();guardar();render()},'Nombre del servicio')},
  borrar(){pregunta('Borrar todos los datos','No se puede deshacer. Escribe BORRAR para confirmar.','Borrar',v=>{if(v!='BORRAR')return toast('No se borró nada');S=vacio();guardar();tab='inicio';nuevoDia();render()},'Confirmación')}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act](b.dataset.v,b.dataset);if(b.dataset.act!='imp'){guardar();render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act](b.dataset.v,b.dataset);if(!['imp','xlimp'].includes(b.dataset.act)){guardar();render()}});
 document.addEventListener('change',e=>{const el=e.target,d=el.dataset,s=sv(),t=s?.turnos.find(t=>t.id==(d.t||d.v));if(!d.ch)return;
  ({serv(){S.actual=el.value;nuevoDia(dia.fecha)},fecha(){if(el.value)nuevoDia(el.value)},pres(){dia.fuera=el.checked?dia.fuera.filter(x=>x!=d.v):[...dia.fuera,d.v]},
  est(){S.registros.find(r=>r.id==d.v).sel[+d.i].estado=el.value;toast('Guardado')},tnom(){if(el.value.trim())t.nombre=el.value.trim();toca()},tcol(){t.color=el.value;toca()},
@@ -206,6 +211,40 @@ $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  for(const a of x.servicios){const i=S.servicios.findIndex(b=>b.id==a.id);if(i<0)S.servicios.push(a);else if((a.mod||0)>(S.servicios[i].mod||0))S.servicios[i]=a}
  for(const r of x.registros){const y=S.registros.find(b=>b.id==r.id);if(!y){S.registros.push(r);n++}else{if(r.anulado&&!y.anulado)y.anulado=r.anulado;r.sel.forEach((p,i)=>{if(y.sel[i].estado=='Pendiente')y.sel[i].estado=p.estado})}}
  (x.estamentos||[]).forEach(addE);if(tab=='inicio')tab='sorteo';nuevoDia(dia.fecha);if(guardar())toast(`Respaldo cargado: ${n} sorteos nuevos`)}catch(_){toast('Ese archivo no es un respaldo válido')}render()};
+/* Excel sin librerías externas: lectura y escritura locales */
+const crcT=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(const x of b)c=crcT[(c^x)&255]^(c>>>8);return ~c>>>0};
+function hacerXlsx(F){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',M=N+'spreadsheetml/2006/main',R=N+'officeDocument/2006/relationships',P=N+'package/2006/',C='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const limpio=v=>esc(String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''));
+ const A={'[Content_Types].xml':`${X}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${C}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${C}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${C}styles+xml"/></Types>`,
+ '_rels/.rels':`${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+ 'xl/workbook.xml':`${X}<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Turnos" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+ 'xl/_rels/workbook.xml.rels':`${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`,
+ 'xl/styles.xml':`${X}<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>`,
+ 'xl/worksheets/sheet1.xml':`${X}<worksheet xmlns="${M}"><cols><col min="1" max="1" width="16" customWidth="1"/><col min="2" max="2" width="36" customWidth="1"/><col min="3" max="3" width="26" customWidth="1"/><col min="4" max="4" width="12" customWidth="1"/></cols><sheetData>${F.map((f,i)=>`<row r="${i+1}">${f.map((v,j)=>`<c r="${'ABCD'[j]}${i+1}" t="inlineStr"${i?'':' s="1"'}><is><t xml:space="preserve">${limpio(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`};
+ const L=[],D=[];let o=0;for(const[n,t]of Object.entries(A)){const nb=new TextEncoder().encode(n),b=new TextEncoder().encode(t),k=crc(b);
+  const h=(c)=>{const d=new DataView(new ArrayBuffer(c?46:30)),z=c?2:0;d.setUint32(0,c?0x02014b50:0x04034b50,true);if(c)d.setUint16(4,20,true);d.setUint16(4+z,20,true);d.setUint16(6+z,2048,true);d.setUint16(12+z,0x21,true);d.setUint32(14+z,k,true);d.setUint32(18+z,b.length,true);d.setUint32(22+z,b.length,true);d.setUint16(26+z,nb.length,true);if(c)d.setUint32(42,o,true);return new Uint8Array(d.buffer)};
+  D.push(h(1),nb);L.push(h(0),nb,b);o+=30+nb.length+b.length}
+ const n=D.length/2,t=D.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,t,true);e.setUint32(16,o,true);return new Blob([...L,...D,e.buffer])}
+async function leerXlsx(buf){const d=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw 0;
+ const Z={};let p=d.getUint32(e+16,true);for(let i=d.getUint16(e+10,true);i--;){const nl=d.getUint16(p+28,true);Z[new TextDecoder().decode(u.subarray(p+46,p+46+nl))]=[d.getUint16(p+10,true),d.getUint32(p+20,true),d.getUint32(p+42,true)];p+=46+nl+d.getUint16(p+30,true)+d.getUint16(p+32,true)}
+ const xml=async n=>{const z=Z[n];if(!z)return null;const a=z[2]+30+d.getUint16(z[2]+26,true)+d.getUint16(z[2]+28,true),b=u.subarray(a,a+z[1]);const t=z[0]?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(b);return new DOMParser().parseFromString(t,'application/xml')};
+ const q=(x,n)=>x?[...x.getElementsByTagNameNS('*',n)]:[],tx=x=>q(x,'t').filter(t=>t.parentNode.localName!='rPh').map(t=>t.textContent).join('');
+ const ss=q(await xml('xl/sharedStrings.xml'),'si').map(tx),sh=q(await xml('xl/workbook.xml'),'sheet')[0],id=[...sh.attributes].find(a=>a.localName=='id'&&a.name!='id').value;
+ let tg=q(await xml('xl/_rels/workbook.xml.rels'),'Relationship').find(r=>r.getAttribute('Id')==id).getAttribute('Target');tg=tg[0]=='/'?tg.slice(1):'xl/'+tg;
+ return q(await xml(tg),'row').map(r=>{const f=[];q(r,'c').forEach((c,i)=>{const L=(c.getAttribute('r')||'').replace(/\d/g,''),j=L?[...L].reduce((n,x)=>n*26+x.charCodeAt()-64,0)-1:i,t=c.getAttribute('t'),v=q(c,'v')[0]?.textContent??'';f[j]=t=='s'?ss[+v]:t=='inlineStr'?tx(c):v});return Array.from(f,x=>String(x??'').trim())})}
+function filasATurnos(F){const T=[],h=F.findIndex(f=>f.some(c=>nk(c)=='turno')&&f.some(c=>/^(nombre|funcionari)/.test(nk(c))));let c=[0,1,2,3];
+ if(h>=0){const H=F[h].map(nk),b=x=>H.findIndex(v=>x.test(v));c=[b(/^turno/),b(/^(nombre|funcionari)/),b(/^(estamento|cargo)/),b(/^color/)];F=F.slice(h+1)}
+ let mal=0,rep=0,n=0;for(const f of F){if(!f.some(x=>x))continue;const[a,b,e,k]=c.map(i=>(f[i]||'').trim());if(!a||!b||!e){mal++;continue}
+  let t=T.find(t=>nk(t.nombre)==nk(a));if(!t)T.push(t={nombre:a,color:'',personas:[]});if(/^#[0-9a-f]{6}$/i.test(k))t.color=k;if(t.personas.some(p=>nk(p.nombre)==nk(b))){rep++;continue}t.personas.push({nombre:b,estamento:e});n++}
+ return{T,mal,rep,n}}
+$('#xl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let F;
+ try{if(/\.csv$/i.test(f.name)){const b=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(_){t=new TextDecoder('windows-1252').decode(b)}F=t.split(/\r?\n/).map(l=>l.split(/;|\t|,/).map(x=>x.replace(/^"|"$/g,'')))}else F=await leerXlsx(await f.arrayBuffer())}catch(_){return toast('No se pudo leer. Guarda el archivo como .xlsx, sin contraseña')}
+ const x=filasATurnos(F),s=sv();if(!x.n)return toast('No encontré funcionarios. Revisa las columnas Turno, Nombre y Estamento');
+ const PAL=['#2e8b57','#1f5fbf','#c2302e','#d99a00','#7a4fa3','#5a6675'],hay=s.turnos.length;
+ pregunta('Cargar Excel de turnos',`${x.T.length} ${x.T.length==1?'turno':'turnos'} y ${x.n} funcionarios.`+(x.mal?` ${x.mal} filas incompletas no se cargarán.`:'')+(x.rep?` ${x.rep} nombres repetidos se omiten.`:'')+(hay?' Reemplazará la planilla actual. Los sorteos guardados no cambian.':''),hay?'Reemplazar planilla':'Cargar',()=>{
+  s.turnos=x.T.map((t,i)=>{const y=s.turnos.find(o=>nk(o.nombre)==nk(t.nombre));return{id:y?.id||uid(),nombre:t.nombre,color:t.color||y?.color||PAL[i%6],personas:t.personas.map(p=>limpiaP(p.nombre,addE(p.estamento)))}});
+  toca();nuevoDia(dia.fecha);guardar();render();toast('Planilla cargada')})};
 navigator.storage?.persist?.();
 render();
 </script>
