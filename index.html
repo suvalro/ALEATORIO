@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sorteo Higiene de Manos</title>
+<style>
+:root{--azul:#1f5fbf;--rojo:#c2302e;--tinta:#1c2530;--gris:#5a6675;--linea:#d5dbe2;--fondo:#f3f5f7;--papel:#fff;--tipo:var(--azul)}
+body.D{--tipo:var(--rojo)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fondo)}
+header{background:var(--papel);border-bottom:1px solid var(--linea)}
+.w{max-width:860px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:10px}
+h1{font-size:1.15rem;margin:0}h2{font-size:1.1rem;margin:0 0 10px}h3{font-size:1rem;margin:0}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;color:var(--gris);white-space:nowrap}
+nav button[aria-current=page]{color:var(--tinta);font-weight:650;border-color:var(--tinta)}
+main.w{padding-top:18px;padding-bottom:60px}
+section{background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:18px;margin-bottom:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;padding:8px 14px;border:1px solid #aab4c0;border-radius:6px;background:#fff;cursor:pointer}
+button:hover{background:#eef1f4}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.pri{background:var(--tinta);color:#fff;border-color:var(--tinta)}.pri:hover{background:#33404f}
+.sm{min-height:36px;padding:4px 10px;font-size:.9rem}
+input:not([type=checkbox]):not([type=color]),select,textarea{min-height:42px;padding:8px 10px;border:1px solid #aab4c0;border-radius:6px;background:#fff;width:100%}
+input[type=color]{width:46px;height:42px;padding:3px;border:1px solid #aab4c0;border-radius:6px;background:#fff}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--tinta);flex:none}
+label.f{display:block;font-size:.9rem;color:var(--gris)}label.f>*{display:block;margin-top:3px;color:var(--tinta)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.row>.g{flex:1 1 170px}
+.mu{color:var(--gris);font-size:.92rem}.mt{margin-top:14px}p{margin:0 0 10px}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+.seg .S[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.seg .D[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px}.chip[aria-pressed=true]{border:2px solid var(--tinta);font-weight:650;background:#eef1f4}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid #0004;display:inline-block;flex:none}
+ul.l{list-style:none;padding:0;margin:0}ul.l li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--linea);padding:7px 0}
+ul.l label{display:flex;gap:12px;align-items:center;flex:1;cursor:pointer;min-width:0;min-height:36px}
+.n{flex:1;min-width:0;overflow-wrap:anywhere}.n small{display:block;color:var(--gris)}
+.off .n{text-decoration:line-through;color:var(--gris)}
+.big{width:100%;min-height:64px;font-size:1.25rem;font-weight:700;background:var(--tipo);border-color:var(--tipo);color:#fff}.big:hover{background:var(--tipo);filter:brightness(.92)}
+.res{border:2px solid var(--tipo)}.res ol{margin:12px 0;padding:0;list-style:none}
+.res li{padding:12px 0;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.res .n{font-size:1.3rem;font-weight:700;flex:1 1 240px}.res .n small{font-size:.95rem;font-weight:400}
+.res select{width:auto}
+.av{background:#fff6dd;border:1px solid #e3c469;border-radius:6px;padding:10px 12px;margin:10px 0}
+.er{background:#fdeceb;border-color:#d98a88}
+.tag{align-self:center;font-size:.82rem;padding:2px 8px;border-radius:4px;color:#fff;white-space:nowrap}.tag.S{background:var(--azul)}.tag.D{background:var(--rojo)}.tag.X{background:#6b7683}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}.stats b{display:block;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
+details.r{border-top:1px solid var(--linea);padding:10px 0}summary{cursor:pointer}summary .chips{display:inline-flex;vertical-align:middle}
+.anul summary{color:var(--gris)}
+dialog{border:0;border-radius:10px;padding:20px;max-width:440px;width:calc(100% - 32px);box-shadow:0 10px 50px #0005}dialog::backdrop{background:#1c253080}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+#acta{display:none}
+@media print{body{background:#fff}body>*:not(#acta){display:none!important}#acta{display:block;padding:10px;font-size:12pt}#acta table{border-collapse:collapse;width:100%;margin:10px 0 20px}#acta td,#acta th{border:1px solid #888;padding:5px 8px;text-align:left}}
+</style>
+</head>
+<body>
+<header><div class="w top"><h1>Sorteo Higiene de Manos</h1><div id="serv"></div></div><nav class="w" id="nav" aria-label="Secciones"></nav></header>
+<main class="w" id="app"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div><div id="acta"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+'use strict';
+/* Los datos quedan solo en este navegador. Este archivo NO contiene nombres ni fechas de evaluación. */
+const KEY='sorteo-hm-v1';
+const FERIADOS={2027:{'01-01':'Año Nuevo','03-26':'Viernes Santo','03-27':'Sábado Santo','05-01':'Día del Trabajo','05-21':'Glorias Navales','06-21':'Pueblos Indígenas','06-28':'San Pedro y San Pablo','07-16':'Virgen del Carmen','08-15':'Asunción de la Virgen','09-17':'Fiestas Patrias','09-18':'Independencia','09-19':'Glorias del Ejército','10-11':'Encuentro de Dos Mundos','10-31':'Iglesias Evangélicas','11-01':'Todos los Santos','12-08':'Inmaculada Concepción','12-25':'Navidad'}};
+const MESES='Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre'.split(',');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const nk=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
+const p2=n=>String(n).padStart(2,'0');
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const fch=s=>s.split('-').reverse().join('-');
+const flarga=s=>new Date(s+'T12:00').toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hora=ts=>new Date(ts).toLocaleString('es-CL',{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const TIPO={S:'Simple',D:'Doble'};
+function noHabil(f){const w=new Date(f+'T12:00').getDay();if(w==0||w==6)return 'fin de semana';const h=FERIADOS[f.slice(0,4)]?.[f.slice(5)];return h?'feriado ('+h+')':''}
+function diasHabiles(a,m){let n=0;for(let i=m||1;i<=(m||12);i++){const u=new Date(a,i,0).getDate();for(let d=1;d<=u;d++)if(!noHabil(a+'-'+p2(i)+'-'+p2(d)))n++}return n}
+/* Azar criptográfico sin sesgo de módulo */
+function azar(n){const lim=Math.floor(4294967296/n)*n,b=new Uint32Array(1);do crypto.getRandomValues(b);while(b[0]>=lim);return b[0]%n}
+function sortear(pers,n){const a=pers.slice();for(let i=a.length-1;i>0;i--){const j=azar(i+1);[a[i],a[j]]=[a[j],a[i]]}
+ const us=new Set,out=[];for(const p of a){if(out.length>=n)break;const e=nk(p.estamento);if(!us.has(e)){us.add(e);out.push(p)}}return out}
+
+const vacio=()=>({servicios:[],registros:[],estamentos:['Médico/a','Enfermera/o','Matrona/ón','TENS','Kinesiólogo/a','Tecnólogo/a médico','Auxiliar de servicio'],actual:null,respaldo:0});
+let S=vacio(),errG='',tab='sorteo',per={a:2027,m:0},dia=null;
+try{const x=localStorage.getItem(KEY);if(x)S={...vacio(),...JSON.parse(x)}}catch(e){errG='No se pudieron leer los datos guardados en este navegador.'}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));errG='';return true}catch(e){errG='ATENCIÓN: este navegador no permite guardar. Descarga un respaldo antes de cerrar.';return false}}
+const sv=()=>S.servicios.find(s=>s.id==S.actual)||S.servicios[0];
+const toca=()=>{const s=sv();if(s)s.mod=Date.now()};
+function nuevoDia(f){dia={fecha:f||hoy(),tipo:null,turnos:[],fuera:[],extra:[]};const t=sv()?.turnos;if(t?.length==1)dia.turnos=[t[0].id]}
+nuevoDia();
+function lista(){const vis=new Set,o=[];for(const t of sv().turnos)if(dia.turnos.includes(t.id))for(const p of t.personas){const k=nk(p.nombre);if(!vis.has(k)){vis.add(k);o.push({...p,turno:t.nombre})}}
+ for(const p of dia.extra)if(!vis.has(nk(p.nombre))){vis.add(nk(p.nombre));o.push({...p,turno:'Solo por hoy',extra:true})}return o}
+const presentes=()=>lista().filter(p=>!dia.fuera.includes(p.id));
+const tipoAp=s=>dia.tipo=='D'&&s.soloSimples?'S':dia.tipo;
+const activo=(s,f)=>S.registros.find(r=>r.servicioId==s.id&&r.fecha==f&&!r.anulado);
+const optE=v=>S.estamentos.map(e=>`<option ${e==v?'selected':''}>${esc(e)}</option>`).join('');
+
+function render(){
+ const s=sv();if(s)S.actual=s.id;
+ $('#serv').innerHTML=S.servicios.length>1?`<select data-ch="serv" aria-label="Servicio">${S.servicios.map(x=>`<option value="${x.id}" ${x==s?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select>`:s?esc(s.nombre):'';
+ if(!s&&tab!='ajustes')tab='inicio';
+ $('#nav').innerHTML=s?[['sorteo','Sorteo del día'],['planilla','Planilla de turnos'],['registro','Registro'],['ajustes','Ajustes y respaldo']].map(([k,t])=>`<button data-act="tab" data-v="${k}" ${tab==k?'aria-current="page"':''}>${t}</button>`).join(''):'';
+ const act=s&&activo(s,dia.fecha);
+ document.body.className=tab=='sorteo'?(act?act.tipo:(s&&tipoAp(s))||''):'';
+ $('#app').innerHTML=(errG?`<div class="av er" role="alert">${errG}</div>`:'')+({inicio,sorteo,planilla,registro,ajustes}[tab])(s);
+}
+const formServ=s=>`<form data-form="serv"><div class="row"><label class="f g">Servicio<input name="nombre" required value="${esc(s?.nombre)}" placeholder="Ej.: UPC"></label><label class="f g">Jefatura responsable<input name="jefatura" required value="${esc(s?.jefatura)}"></label></div>
+<div class="row mt"><label class="f g">Personas en evaluación simple<input name="nS" type="number" min="1" max="9" required value="${s?.nS??2}"></label><label class="f g">Personas en evaluación doble<input name="nD" type="number" min="1" max="9" required value="${s?.nD??3}"></label></div>
+<p class="mt"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="soloSimples" ${s?.soloSimples?'checked':''}>Este servicio tiene solo evaluaciones simples (los días rojos se aplican como simple)</label></p><button class="pri">${s?'Guardar cambios':'Comenzar'}</button></form>`;
+const inicio=()=>`<section><h2>Configura tu servicio</h2><p class="mu">Se hace una sola vez. Después armas la planilla de turnos.</p>${formServ()}</section><section><h2>¿Ya tienes un respaldo?</h2><button data-act="imp">Cargar respaldo</button></section>`;
+
+function sorteo(s){
+ const r=activo(s,dia.fecha),nh=dia.fecha?noHabil(dia.fecha):'';
+ let h=`<section><div class="row"><label class="f g">Fecha de evaluación<input type="date" data-ch="fecha" value="${dia.fecha}"></label></div><p class="mu" style="margin:8px 0 0">${esc(flarga(dia.fecha))}</p>`;
+ if(r)return h+'</section>'+resultado(r);
+ if(nh)return h+`<div class="av er">Esta fecha es ${esc(nh)}. Solo se sortea en días hábiles.</div></section>`;
+ if(!s.turnos.some(t=>t.personas.length))return h+`</section><section><h2>Falta la planilla</h2><p>Primero arma los turnos con sus funcionarios.</p><button class="pri" data-act="tab" data-v="planilla">Armar planilla de turnos</button></section>`;
+ h+=`<h3 class="mt" style="margin-bottom:6px">Color del día en el calendario</h3><div class="seg"><button class="S" data-act="tipo" data-v="S" aria-pressed="${dia.tipo=='S'}">Azul: simple</button><button class="D" data-act="tipo" data-v="D" aria-pressed="${dia.tipo=='D'}">Rojo: doble</button></div>`;
+ if(dia.tipo=='D'&&s.soloSimples)h+=`<div class="av">Tu servicio tiene solo evaluaciones simples: hoy se aplica como <b>simple</b>.</div>`;
+ h+=`<h3 class="mt" style="margin-bottom:6px">Turno que trabaja ese día</h3><div class="chips">${s.turnos.map(t=>`<button class="chip" data-act="turno" data-v="${t.id}" aria-pressed="${dia.turnos.includes(t.id)}"><span class="dot" style="background:${esc(t.color)}"></span>${esc(t.nombre)}</button>`).join('')}</div></section>`;
+ if(!dia.turnos.length&&!dia.extra.length)return h;
+ const L=lista(),P=presentes(),es=new Set(P.map(p=>nk(p.estamento))).size,ta=tipoAp(s),n=ta?s['n'+ta]:0;
+ h+=`<section><h2>Confirma quiénes están de turno</h2><p class="mu">Desmarca a quien no esté. <b>${P.length}</b> de ${L.length} presentes, ${es} ${es==1?'estamento':'estamentos'}.</p><ul class="l">${L.map(p=>{const on=!dia.fuera.includes(p.id);return `<li class="${on?'':'off'}"><label><input type="checkbox" data-ch="pres" data-v="${p.id}" ${on?'checked':''}><span class="n">${esc(p.nombre)}<small>${esc(p.estamento)}, ${p.extra?'solo por hoy':'turno '+esc(p.turno)}</small></span></label>${p.extra?`<button class="sm" data-act="qextra" data-v="${p.id}">Quitar</button>`:''}</li>`}).join('')}</ul>
+ <form data-form="extra" class="mt"><h3>Agregar a alguien (reemplazo o apoyo)</h3><div class="row mt" style="margin-top:6px"><label class="f g">Nombre<input name="nombre" required></label><label class="f g">Estamento<select name="estamento">${optE()}</select></label><label class="f g">Guardar<select name="donde"><option value="">Solo por hoy</option>${s.turnos.map(t=>`<option value="${t.id}">En planilla: ${esc(t.nombre)}</option>`).join('')}</select></label><button>Agregar</button></div></form></section>`;
+ let msg='';if(!ta)msg='Elige el color del día para poder sortear.';else if(!P.length)msg='No hay funcionarios presentes.';
+ const corto=ta&&P.length&&es<n;
+ h+=`<section>${corto?`<div class="av">Se requieren ${n} personas de distinto estamento y solo hay ${es}. Se sorteará a ${es} y quedará anotado en el registro.</div>`:''}<button class="big" data-act="sortear" ${msg?'disabled':''}>${msg?'Sortear':`Sortear ${Math.min(n,es)} ${Math.min(n,es)==1?'persona':'personas'}`}</button><p class="mu" style="margin:8px 0 0">${msg||'Al presionar, el resultado queda guardado con fecha y hora.'}</p></section>`;
+ return h}
+const estados=['Pendiente','Aplicada','No aplicada'];
+const resultado=r=>`<section class="res" aria-live="polite"><div class="chips" style="justify-content:space-between"><h2>Personas sorteadas</h2><span class="tag ${r.tipo}">Evaluación ${TIPO[r.tipo].toLowerCase()}</span></div><ol>${r.sel.map((p,i)=>`<li><span class="n">${esc(p.nombre)}<small style="display:block">${esc(p.estamento)}</small></span><label class="f">Pauta<select data-ch="est" data-v="${r.id}" data-i="${i}">${estados.map(e=>`<option ${e==p.estado?'selected':''}>${e}</option>`)}</select></label></li>`).join('')}</ol>
+<p class="mu">Guardado el ${hora(r.ts)}. Universo del día: ${r.universo.length} funcionarios.</p>${r.nota?`<div class="av">${esc(r.nota)}</div>`:''}<div class="chips"><button data-act="acta" data-v="${r.id}">Imprimir acta</button><button data-act="anular" data-v="${r.id}">Anular y repetir</button></div></section>`;
+
+const planilla=s=>`<section><h2>Turnos de ${esc(s.nombre)}</h2><p class="mu">Nombra cada turno como lo usan en tu servicio: letra, color u otro nombre.</p><form data-form="turno" class="row"><label class="f g">Nombre del turno<input name="nombre" required placeholder="Ej.: A, Rojo, Turno 1"></label><label class="f">Color<input type="color" name="color" value="#2e8b57"></label><button class="pri">Agregar turno</button></form></section>`+s.turnos.map(t=>`<section><div class="row"><label class="f g">Turno<input data-ch="tnom" data-v="${t.id}" value="${esc(t.nombre)}"></label><label class="f">Color<input type="color" data-ch="tcol" data-v="${t.id}" value="${esc(t.color)}"></label><button data-act="deltur" data-v="${t.id}">Eliminar turno</button></div>
+<p class="mu mt">${t.personas.length} ${t.personas.length==1?'funcionario':'funcionarios'}</p><ul class="l">${t.personas.map(p=>`<li><span class="n">${esc(p.nombre)}</span><select style="width:auto;max-width:45%" data-ch="pest" data-t="${t.id}" data-v="${p.id}" aria-label="Estamento de ${esc(p.nombre)}">${optE(p.estamento)}</select><button class="sm" data-act="delper" data-t="${t.id}" data-v="${p.id}" aria-label="Quitar a ${esc(p.nombre)}">Quitar</button></li>`).join('')}</ul>
+<form data-form="persona" data-t="${t.id}" class="row mt"><label class="f g">Nombre<input name="nombre" required></label><label class="f g">Estamento<select name="estamento">${optE()}</select></label><button>Agregar</button></form>
+<details class="mt"><summary>Pegar lista desde Excel</summary><form data-form="pegar" data-t="${t.id}"><p class="mu mt">Una persona por línea: nombre y estamento, copiados como dos columnas o separados por punto y coma.</p><textarea name="txt" rows="5" required aria-label="Lista de funcionarios"></textarea><button class="mt">Agregar lista</button></form></details></section>`).join('');
+
+function enPer(s){const pre=per.a+(per.m?'-'+p2(per.m):'');return S.registros.filter(r=>r.servicioId==s.id&&r.fecha.startsWith(pre)).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.ts-a.ts)}
+function stats(s){const R=enPer(s).filter(r=>!r.anulado),dh=diasHabiles(per.a,per.m),su=R.reduce((n,r)=>n+r.universo.length,0),tp=s.turnos.filter(t=>t.personas.length);
+ const prom=R.length?su/R.length:tp.length?tp.reduce((n,t)=>n+t.personas.length,0)/tp.length:0;
+ return{R,dh,su,prom,base:R.length?'promedio confirmado en los días evaluados':'promedio según la planilla',uni:Math.round(prom*dh),sel:R.reduce((n,r)=>n+r.sel.length,0),ap:R.reduce((n,r)=>n+r.sel.filter(p=>p.estado=='Aplicada').length,0)}}
+const n1=x=>x.toLocaleString('es-CL',{maximumFractionDigits:1});
+function registro(s){const x=stats(s),R=enPer(s),as=[...new Set([2027,new Date().getFullYear(),...S.registros.map(r=>+r.fecha.slice(0,4))])].sort();
+ return `<section><div class="row"><label class="f g">Año<select data-ch="pa">${as.map(a=>`<option ${a==per.a?'selected':''}>${a}</option>`).join('')}</select></label><label class="f g">Período<select data-ch="pm"><option value="0">Año completo</option>${MESES.map((m,i)=>`<option value="${i+1}" ${per.m==i+1?'selected':''}>${m}</option>`).join('')}</select></label></div>
+<div class="stats"><div><b>${n1(x.uni)}</b>universo del período</div><div><b>${x.R.length}</b>días evaluados</div><div><b>${x.sel}</b>personas sorteadas</div><div><b>${x.ap}</b>pautas aplicadas</div></div>
+<p class="mu">Universo = ${x.dh} días hábiles × ${n1(x.prom)} funcionarios por turno (${x.base}).${FERIADOS[per.a]?'':' Este año no tiene feriados cargados: solo se descuentan fines de semana.'}</p>
+<div class="chips"><button class="pri" data-act="csv" ${R.length?'':'disabled'}>Descargar para Excel</button><button data-act="actas" ${R.length?'':'disabled'}>Imprimir actas del período</button></div></section>
+<section><h2>Sorteos guardados</h2>${R.length?R.map(r=>`<details class="r ${r.anulado?'anul':''}"><summary><b>${fch(r.fecha)}</b> <span class="tag ${r.anulado?'X':r.tipo}">${r.anulado?'Anulado':TIPO[r.tipo]}</span> ${r.sel.map(p=>esc(p.nombre)).join(', ')}</summary><div class="mt">${r.anulado?`<div class="av">Anulado el ${hora(r.anulado.ts)}. Motivo: ${esc(r.anulado.motivo)}</div>`:''}<p>Turno: ${esc(r.turnos.join(', ')||'Solo por hoy')}. Responsable: ${esc(r.jefatura)}. Sorteado el ${hora(r.ts)}.</p>${r.nota?`<p>${esc(r.nota)}</p>`:''}<p><b>Sorteados:</b> ${r.sel.map(p=>`${esc(p.nombre)} (${esc(p.estamento)}, ${p.estado.toLowerCase()})`).join('; ')}</p><p><b>Universo del día (${r.universo.length}):</b> ${r.universo.map(p=>`${esc(p.nombre)} (${esc(p.estamento)})`).join('; ')}</p><p><b>Ausentes:</b> ${r.ausentes.map(p=>esc(p.nombre)).join('; ')||'ninguno'}</p><button class="sm" data-act="acta" data-v="${r.id}">Imprimir acta</button></div></details>`).join(''):'<p class="mu">Aún no hay sorteos en este período.</p>'}</section>`}
+const ajustes=s=>`<section><h2>Respaldo</h2><p>Los datos se guardan solo en este navegador y en este equipo. Si se borra el historial o cambias de computador, se pierden. Descarga un respaldo después de cada evaluación.</p><p class="mu">Último respaldo: ${S.respaldo?hora(S.respaldo):'ninguno'}</p><div class="chips"><button class="pri" data-act="exp">Descargar respaldo</button><button data-act="imp">Cargar respaldo</button></div><p class="mu mt">Cargar un respaldo suma sus datos a los existentes. Sirve también para reunir varios servicios en un solo equipo.</p></section>
+<section><h2>Servicio</h2>${formServ(s)}<p class="mt"><button data-act="otroserv">Agregar otro servicio</button></p></section>
+<section><h2>Estamentos</h2><p>${S.estamentos.map(esc).join(', ')}</p><form data-form="estam" class="row"><label class="f g">Nuevo estamento<input name="nombre" required></label><button>Agregar</button></form></section>
+<section><h2>Cómo se sortea</h2><p>Solo participan los funcionarios confirmados como presentes. La aplicación los ordena al azar con el generador criptográfico del navegador y selecciona en ese orden, saltando a quien repita un estamento ya elegido, hasta completar el número requerido. Nadie puede elegir ni cambiar el resultado. Si un sorteo se anula, el original y su motivo quedan en el registro.</p></section>
+<section><h2>Borrar todo</h2><p>Elimina planillas y registros de este equipo. Úsalo solo para terminar una prueba.</p><button data-act="borrar">Borrar todos los datos</button></section>`;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)}
+function pregunta(t,m,ok,cb,campo){const d=$('#dlg');d.innerHTML=`<form><h2>${esc(t)}</h2><p>${esc(m)}</p>${campo?`<label class="f">${esc(campo)}<input name="v" required></label>`:''}<div class="chips mt" style="justify-content:flex-end"><button type="button" data-x>Cancelar</button><button class="pri">${esc(ok)}</button></div></form>`;
+ d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=campo?e.target.v.value.trim():'';if(campo&&!v)return;d.close();cb(v)};d.showModal()}
+function baja(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const slug=s=>nk(s).replace(/[^a-z0-9]+/g,'-');
+function csv(s){const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const F=[['Fecha','Servicio','Jefatura','Turno','Color calendario','Evaluación aplicada','Universo del día','Nombre sorteado','Estamento','Estado pauta','Fecha y hora del sorteo','Estado sorteo','Motivo anulación','Observación']];
+ for(const r of enPer(s).reverse())for(const p of r.sel)F.push([fch(r.fecha),r.servicio,r.jefatura,r.turnos.join(', '),r.tipoCal=='S'?'Azul':'Rojo',TIPO[r.tipo],r.universo.length,p.nombre,p.estamento,p.estado,hora(r.ts),r.anulado?'Anulado':'Vigente',r.anulado?.motivo||'',r.nota]);
+ baja(`registro-higiene-manos-${slug(s.nombre)}-${per.a}${per.m?'-'+p2(per.m):''}.csv`,'\ufeff'+F.map(f=>f.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
+function imprimir(R){$('#acta').innerHTML=R.map((r,i)=>`<div style="${i?'break-before:page':''}"><h2>Acta de sorteo: higiene de manos</h2>${r.anulado?`<p><b>SORTEO ANULADO.</b> Motivo: ${esc(r.anulado.motivo)}</p>`:''}<table><tr><th>Servicio</th><td>${esc(r.servicio)}</td><th>Fecha</th><td>${fch(r.fecha)}</td></tr><tr><th>Turno</th><td>${esc(r.turnos.join(', '))}</td><th>Evaluación</th><td>${TIPO[r.tipo]}</td></tr><tr><th>Jefatura</th><td>${esc(r.jefatura)}</td><th>Sorteado</th><td>${hora(r.ts)}</td></tr></table><h3>Personas sorteadas</h3><table><tr><th>Nombre</th><th>Estamento</th><th>Pauta</th></tr>${r.sel.map(p=>`<tr><td>${esc(p.nombre)}</td><td>${esc(p.estamento)}</td><td>${p.estado}</td></tr>`).join('')}</table><h3>Universo del día: ${r.universo.length} funcionarios presentes</h3><p>${r.universo.map(p=>`${esc(p.nombre)} (${esc(p.estamento)})`).join('; ')}</p><p>Ausentes: ${r.ausentes.map(p=>esc(p.nombre)).join('; ')||'ninguno'}</p>${r.nota?`<p>${esc(r.nota)}</p>`:''}<p>Método: orden al azar mediante generador criptográfico del navegador, con estamentos distintos.</p><p style="margin-top:50px">Firma jefatura: ______________________________</p></div>`).join('');window.print()}
+const limpiaP=(nombre,estamento,x={})=>({id:uid(),nombre:nombre.trim().replace(/\s+/g,' '),estamento,...x});
+const addE=e=>{e=e.trim();const y=S.estamentos.find(x=>nk(x)==nk(e));if(y)return y;S.estamentos.push(e);return e};
+
+const A={
+ tab(v){tab=v;scrollTo(0,0)},tipo(v){dia.tipo=v},
+ turno(v){dia.turnos=dia.turnos.includes(v)?dia.turnos.filter(x=>x!=v):[...dia.turnos,v]},
+ qextra(v){dia.extra=dia.extra.filter(p=>p.id!=v);dia.fuera=dia.fuera.filter(x=>x!=v)},
+ sortear(){const s=sv(),P=presentes(),t=tipoAp(s);if(!t||!P.length||noHabil(dia.fecha)||activo(s,dia.fecha))return;
+  const n=s['n'+t],sel=sortear(P,n),nota=[];if(sel.length<n)nota.push(`Se requerían ${n} personas; solo había ${sel.length} ${sel.length==1?'estamento':'estamentos'} de turno.`);if(dia.fecha!=hoy())nota.push(`Sorteo realizado en una fecha distinta a la evaluación (${fch(hoy())}).`);
+  const m=p=>({nombre:p.nombre,estamento:p.estamento,turno:p.turno});
+  S.registros.push({id:uid(),servicioId:s.id,servicio:s.nombre,jefatura:s.jefatura,fecha:dia.fecha,tipoCal:dia.tipo,tipo:t,turnos:s.turnos.filter(x=>dia.turnos.includes(x.id)).map(x=>x.nombre),universo:P.map(m),ausentes:lista().filter(p=>dia.fuera.includes(p.id)).map(m),sel:sel.map(p=>({...m(p),estado:'Pendiente'})),nota:nota.join(' '),ts:Date.now(),anulado:null});
+  if(guardar())toast('Sorteo guardado');scrollTo(0,0)},
+ anular(v){pregunta('Anular este sorteo','El resultado actual quedará en el registro como anulado, con el motivo que escribas.','Anular',m=>{const r=S.registros.find(r=>r.id==v);r.anulado={ts:Date.now(),motivo:m};guardar();render()},'Motivo')},
+ acta(v){imprimir([S.registros.find(r=>r.id==v)])},actas(){imprimir(enPer(sv()).reverse())},csv(){csv(sv())},
+ deltur(v){const s=sv(),t=s.turnos.find(t=>t.id==v);pregunta('Eliminar turno '+t.nombre,'Se quitará con sus '+t.personas.length+' funcionarios. Los sorteos guardados no cambian.','Eliminar',()=>{s.turnos=s.turnos.filter(x=>x!=t);dia.turnos=dia.turnos.filter(x=>x!=v);toca();guardar();render()})},
+ delper(v,d){const t=sv().turnos.find(t=>t.id==d.t);t.personas=t.personas.filter(p=>p.id!=v);toca()},
+ exp(){S.respaldo=Date.now();baja(`respaldo-higiene-manos-${slug(sv().nombre)}-${hoy()}.json`,JSON.stringify({app:KEY,...S}),'application/json')},
+ imp(){$('#file').click()},
+ otroserv(){pregunta('Agregar servicio','Podrás cambiar de servicio desde la parte superior.','Agregar',n=>{const b=sv(),x={id:uid(),nombre:n,jefatura:b.jefatura,nS:b.nS,nD:b.nD,soloSimples:false,turnos:[],mod:Date.now()};S.servicios.push(x);S.actual=x.id;nuevoDia();guardar();render()},'Nombre del servicio')},
+ borrar(){pregunta('Borrar todos los datos','No se puede deshacer. Escribe BORRAR para confirmar.','Borrar',v=>{if(v!='BORRAR')return toast('No se borró nada');S=vacio();guardar();tab='inicio';nuevoDia();render()},'Confirmación')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;A[b.dataset.act](b.dataset.v,b.dataset);if(b.dataset.act!='imp'){guardar();render()}});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset,s=sv(),t=s?.turnos.find(t=>t.id==(d.t||d.v));if(!d.ch)return;
+ ({serv(){S.actual=el.value;nuevoDia(dia.fecha)},fecha(){if(el.value)nuevoDia(el.value)},pres(){dia.fuera=el.checked?dia.fuera.filter(x=>x!=d.v):[...dia.fuera,d.v]},
+ est(){S.registros.find(r=>r.id==d.v).sel[+d.i].estado=el.value;toast('Guardado')},tnom(){if(el.value.trim())t.nombre=el.value.trim();toca()},tcol(){t.color=el.value;toca()},
+ pest(){t.personas.find(p=>p.id==d.v).estamento=el.value;toca()},pa(){per.a=+el.value},pm(){per.m=+el.value}})[d.ch]();guardar();render()});
+document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const v=Object.fromEntries(new FormData(f)),s=sv(),t=s?.turnos.find(t=>t.id==f.dataset.t);
+ if(v.nombre!==undefined&&!v.nombre.trim())return;const hay=(L,n)=>L.some(p=>nk(p.nombre)==nk(n));
+ if(k=='serv'){const o={nombre:v.nombre.trim(),jefatura:v.jefatura.trim(),nS:+v.nS,nD:+v.nD,soloSimples:!!v.soloSimples,mod:Date.now()};if(s){Object.assign(s,o);toast('Cambios guardados')}else{const x={id:uid(),turnos:[],...o};S.servicios.push(x);S.actual=x.id;tab='planilla'}}
+ if(k=='turno'){if(hay(s.turnos,v.nombre))return toast('Ya existe un turno con ese nombre');s.turnos.push({id:uid(),nombre:v.nombre.trim(),color:v.color,personas:[]});toca()}
+ if(k=='persona'){if(hay(t.personas,v.nombre))return toast('Ya está en este turno');t.personas.push(limpiaP(v.nombre,v.estamento));toca()}
+ if(k=='extra'){if(hay(lista(),v.nombre))return toast('Ya está en la lista');const d=s.turnos.find(t=>t.id==v.donde);if(d&&hay(d.personas,v.nombre))return toast('Ya está en ese turno');const p=limpiaP(v.nombre,v.estamento);if(d){d.personas.push(p);toca();if(!dia.turnos.includes(d.id))dia.extra.push({...p})}else dia.extra.push(p)}
+ if(k=='estam')addE(v.nombre);
+ if(k=='pegar'){let n=0,sin=0;for(const l of v.txt.split(/\r?\n/)){if(!l.trim())continue;const[a,b]=l.split(/\t|;/);if(!a.trim()||!b?.trim()){sin++;continue}if(hay(t.personas,a))continue;t.personas.push(limpiaP(a,addE(b)));n++}toca();toast(`${n} agregados`+(sin?`, ${sin} líneas sin estamento no se agregaron`:''))}
+ guardar();render();if(k=='persona')document.querySelector(`form[data-form=persona][data-t="${f.dataset.t}"] input`)?.focus()});
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(x.app!=KEY||!Array.isArray(x.servicios)||!Array.isArray(x.registros))throw 0;let n=0;
+ for(const a of x.servicios){const i=S.servicios.findIndex(b=>b.id==a.id);if(i<0)S.servicios.push(a);else if((a.mod||0)>(S.servicios[i].mod||0))S.servicios[i]=a}
+ for(const r of x.registros){const y=S.registros.find(b=>b.id==r.id);if(!y){S.registros.push(r);n++}else{if(r.anulado&&!y.anulado)y.anulado=r.anulado;r.sel.forEach((p,i)=>{if(y.sel[i].estado=='Pendiente')y.sel[i].estado=p.estado})}}
+ (x.estamentos||[]).forEach(addE);if(tab=='inicio')tab='sorteo';nuevoDia(dia.fecha);if(guardar())toast(`Respaldo cargado: ${n} sorteos nuevos`)}catch(_){toast('Ese archivo no es un respaldo válido')}render()};
+navigator.storage?.persist?.();
+render();
+</script>
+</body>
+</html>
